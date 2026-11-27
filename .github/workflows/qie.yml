@@ -1,4 +1,4 @@
-# The QIE edition (qie/): contract + keeper tests, the app's typecheck, the
+# Thesis on QIE (qie/): contract + keeper tests, the app's typecheck, the
 # function tests (on the bundles exactly as they ship), the production build,
 # and the browser suite against a local chain, on every push and pull request
 # that touches qie/. Actions are pinned to commits; the token can only read.

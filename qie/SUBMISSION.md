@@ -8,7 +8,7 @@ Deadline: **30 November 2026, 23:59 CET** (demos Dec 1–5).
 |---|---|
 | Project | Thesis on QIE: prove you called it |
 | Track | **Consumer Apps & Social** (creator reputation, creator earnings, community calls) |
-| GitHub | https://github.com/swishgen/Thesis (QIE edition in `qie/`; README: `qie/README.md`) |
+| GitHub | https://github.com/swishgen/Thesis (code in `qie/`; README: `qie/README.md`) |
 | Live demo | https://thesis-qie.netlify.app |
 | Contract (QIE mainnet, verified) | `0xd9047bd3613ee9202659711bC4Cd26866660Ff84` — https://mainnet.qie.digital/address/0xd9047bd3613ee9202659711bC4Cd26866660Ff84#code |
 

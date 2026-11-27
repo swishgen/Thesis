@@ -1,0 +1,11 @@
+{
+  "name": "thesis",
+  "private": true,
+  "license": "MIT",
+  "scripts": {
+    "build": "pnpm --filter @thesis/qie-app run build",
+    "typecheck": "pnpm --filter @thesis/qie-app run typecheck",
+    "test": "pnpm --filter @thesis/qie-app run test"
+  },
+  "packageManager": "pnpm@10.28.0"
+}
