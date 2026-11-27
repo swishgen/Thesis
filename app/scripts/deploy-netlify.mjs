@@ -1,4 +1,4 @@
-// Deploys qie/app to Netlify (production): builds the static export with the
+// Deploys app/ to Netlify (production): builds the static export with the
 // mainnet settings from .env.production, checks the build points where it
 // should, bundles the functions, uploads, waits until live, then smoke-tests
 // the live site and restores the previous deploy if anything fails.
@@ -8,7 +8,7 @@
 // Afterwards only the live deploy and the one before it are kept (older ones
 // would keep serving older functions at their permalinks).
 // Refuses to run if a local env file could override the production settings,
-// or if qie/ has uncommitted or unpushed changes (DEPLOY_ALLOW_DIRTY=1 skips
+// or if the repo has uncommitted or unpushed changes (DEPLOY_ALLOW_DIRTY=1 skips
 // the git check). Uses Netlify's file-digest deploy, which uploads only files
 // Netlify doesn't already have.
 import { execFileSync } from "node:child_process";
@@ -55,7 +55,7 @@ const callsAddress = env.NEXT_PUBLIC_CALLS_ADDRESS;
 if (env.NEXT_PUBLIC_QIE_NETWORK !== "mainnet" || !/^0x[0-9a-fA-F]{40}$/.test(callsAddress ?? "")) fail(".env.production must set NEXT_PUBLIC_QIE_NETWORK=mainnet and NEXT_PUBLIC_CALLS_ADDRESS");
 if (!process.env.DEPLOY_ALLOW_DIRTY) {
   const git = (...a) => execFileSync("git", a, { cwd: root, encoding: "utf8" }).trim();
-  if (git("status", "--porcelain", "--", "..")) fail("qie/ has uncommitted changes (commit them, or DEPLOY_ALLOW_DIRTY=1)");
+  if (git("status", "--porcelain", "--", "..")) fail("the repo has uncommitted changes (commit them, or DEPLOY_ALLOW_DIRTY=1)");
   const head = git("rev-parse", "HEAD");
   if (!git("branch", "-r", "--contains", head)) fail(`HEAD ${head.slice(0, 7)} isn't pushed (push it, or DEPLOY_ALLOW_DIRTY=1)`);
 }

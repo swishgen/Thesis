@@ -1,7 +1,7 @@
-// Browser test of the QIE app against a local chain (qie/contracts scripts/dev-chain.js).
-//   (cd qie/contracts && npx hardhat node) & (cd qie/contracts && npx hardhat run scripts/dev-chain.js --network localhost)
-//   (cd qie/app && NEXT_PUBLIC_QIE_NETWORK=local npx next build && npx serve out -l 3200) &
-//   node qie/app/e2e/ui.e2e.cjs
+// Browser test of the QIE app against a local chain (contracts/scripts/dev-chain.js).
+//   (cd contracts && npx hardhat node) & (cd contracts && npx hardhat run scripts/dev-chain.js --network localhost)
+//   (cd app && NEXT_PUBLIC_QIE_NETWORK=local npx next build && npx serve out -l 3200) &
+//   node app/e2e/ui.e2e.cjs
 // A stand-in wallet announces itself like QIE Wallet (EIP-6963 rdns me.qiewallet)
 // and forwards to the local node, whose test accounts are unlocked.
 const { chromium } = require("playwright");

@@ -8,7 +8,7 @@ importers:
 
   .: {}
 
-  qie/app:
+  app:
     dependencies:
       '@ethersproject/sha2':
         specifier: 5.8.0

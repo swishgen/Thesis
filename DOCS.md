@@ -80,12 +80,12 @@ keeper can move volatility at most 2x an hour.
 ## Run it
 
 ```bash
-cd qie/contracts && npm ci && npx hardhat test test/ThesisCalls.test.js test/keeper.test.js   # 70 tests
+cd contracts && npm ci && npx hardhat test test/ThesisCalls.test.js test/keeper.test.js   # 70 tests
 FORK=1 npx hardhat test test/fork.test.js                # against the live QIE Oracle
 QIE_DEPLOYER_KEY=0x… npx hardhat run scripts/deploy.js --network qieMainnet
 KEEPER_KEY=0x… CALLS_ADDRESS=0x… node scripts/keeper.js
 
-cd qie/app && NEXT_PUBLIC_CALLS_ADDRESS=0x… NEXT_PUBLIC_DEPLOY_BLOCK=… npm run build   # static site in out/ (+ hashed CSP)
+cd ../app && NEXT_PUBLIC_CALLS_ADDRESS=0x… NEXT_PUBLIC_DEPLOY_BLOCK=… npm run build   # static site in out/ (+ hashed CSP)
 npm test                                                     # QIE Pass function tests
 node e2e/ui.e2e.cjs                                          # 41 browser checks (local chain)
 ```

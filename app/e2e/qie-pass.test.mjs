@@ -1,5 +1,5 @@
 // The QIE Pass function against a simulated QIE Pass API (node --test).
-//   cd qie/app && node --test e2e/qie-pass.test.mjs
+//   cd app && node --test e2e/qie-pass.test.mjs
 // The QIE Pass API is faked; the QIE RPC is real (wallet signature checks use it).
 import assert from "node:assert/strict";
 import crypto from "node:crypto";

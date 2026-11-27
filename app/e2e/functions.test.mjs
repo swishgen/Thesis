@@ -1,6 +1,6 @@
 // The Netlify functions as they ship: bundled by scripts/bundle-functions.mjs
 // (the same step the deploy uses), then called like Netlify calls them.
-//   cd qie/app && node --test e2e/functions.test.mjs
+//   cd app && node --test e2e/functions.test.mjs
 // No network: only paths that answer before any RPC read are exercised here.
 import assert from "node:assert/strict";
 import crypto from "node:crypto";

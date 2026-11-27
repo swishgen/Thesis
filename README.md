@@ -12,7 +12,7 @@ so a trader's record measures real edge rather than volume of safe calls.
 |---|---|---|
 | QIE mainnet (chain 1990) | Live, contract verified | https://thesis-qie.netlify.app |
 
-Full documentation: [`qie/README.md`](qie/README.md).
+Full documentation: [`DOCS.md`](DOCS.md).
 
 ---
 
@@ -101,22 +101,22 @@ on QIE mainnet, using the QIE stack end to end:
   and its events directly; an optional keeper proves touches and settles calls
   promptly.
 
-Contract, tests, keeper and app: [`qie/`](qie/). Details and the deployment
-record: [`qie/README.md`](qie/README.md).
+Contract, tests and keeper: [`contracts/`](contracts/); app: [`app/`](app/).
+Details and the deployment record: [`DOCS.md`](DOCS.md).
 
 ## Repository layout
 
 | Path | Contents |
 |---|---|
-| `qie/contracts` | `ThesisCalls` and `TouchMath` (Solidity 0.8.24), Hardhat tests, deploy scripts, keeper |
-| `qie/app` | Static Next.js app (viem, EIP-6963 wallets) |
+| `contracts` | `ThesisCalls` and `TouchMath` (Solidity 0.8.24), Hardhat tests, deploy scripts, keeper |
+| `app` | Static Next.js app (viem, EIP-6963 wallets) |
 
 ## Development
 
 Node 22:
 
 ```bash
-cd qie/contracts && npm ci
+cd contracts && npm ci
 npx hardhat test                      # contract unit tests
 FORK=1 npx hardhat test test/fork.test.js   # against live QIE Oracle feeds
 

@@ -1,14 +1,14 @@
-# Thesis on QIE (qie/): contract + keeper tests, the app's typecheck, the
+# Thesis on QIE: contract + keeper tests, the app's typecheck, the
 # function tests (on the bundles exactly as they ship), the production build,
 # and the browser suite against a local chain, on every push and pull request
-# that touches qie/. Actions are pinned to commits; the token can only read.
+# that changes code. Actions are pinned to commits; the token can only read.
 name: QIE
 
 on:
   push:
-    paths: ["qie/**", ".github/workflows/qie.yml"]
+    paths-ignore: ["**.md", "brand-export/**"]
   pull_request:
-    paths: ["qie/**", ".github/workflows/qie.yml"]
+    paths-ignore: ["**.md", "brand-export/**"]
 
 permissions:
   contents: read
@@ -23,7 +23,7 @@ jobs:
     runs-on: ubuntu-latest
     defaults:
       run:
-        working-directory: qie/contracts
+        working-directory: contracts
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
         with:
@@ -32,7 +32,7 @@ jobs:
         with:
           node-version: 22
           cache: npm
-          cache-dependency-path: qie/contracts/package-lock.json
+          cache-dependency-path: contracts/package-lock.json
       - run: npm ci --ignore-scripts
       - run: npx hardhat compile
       - name: The keeper's ABI matches the build
@@ -53,21 +53,21 @@ jobs:
         with:
           node-version: 22
           cache: pnpm
-      # qie/app is a member of the root pnpm workspace.
+      # app/ is a member of the root pnpm workspace.
       - run: pnpm install --frozen-lockfile
       - run: npm ci --ignore-scripts
-        working-directory: qie/contracts
+        working-directory: contracts
       - name: Typecheck
         run: pnpm exec tsc --noEmit
-        working-directory: qie/app
+        working-directory: app
       - name: QIE Pass function tests
         run: node --test e2e/qie-pass.test.mjs
-        working-directory: qie/app
+        working-directory: app
       - name: Function bundles as they ship (share links, canonical URLs, headers)
         run: node --test e2e/functions.test.mjs
-        working-directory: qie/app
+        working-directory: app
       - name: Production build (mainnet settings from .env.production)
-        working-directory: qie/app
+        working-directory: app
         env:
           NEXT_TELEMETRY_DISABLED: "1"
         run: |
@@ -77,13 +77,13 @@ jobs:
           # Our local-chain RPC and the demo chain's contract address must never ship.
           ! grep -rqiE '127\.0\.0\.1:8545|0xe7f1725E7734CE288F8367e1Bb143E90bb3F0512' out/_next || { echo "the build points at a local chain"; exit 1; }
       - name: Local chain with demo calls
-        working-directory: qie/contracts
+        working-directory: contracts
         run: |
           npx hardhat node > /tmp/hardhat.log 2>&1 &
           for i in $(seq 1 30); do curl -s -X POST -H 'content-type: application/json' --data '{"jsonrpc":"2.0","id":1,"method":"eth_chainId","params":[]}' http://127.0.0.1:8545 && break; sleep 1; done
           npx hardhat run scripts/dev-chain.js --network localhost
       - name: Build (local chain) and serve
-        working-directory: qie/app
+        working-directory: app
         env:
           NEXT_TELEMETRY_DISABLED: "1"
           # Public by design (it ships in the site's JS); the browser suite needs Reown's picker.
@@ -93,7 +93,7 @@ jobs:
           npx -y serve@14.2.4 out -l 3200 > /tmp/serve.log 2>&1 &
           sleep 3
       - name: Browser suite
-        working-directory: qie/app
+        working-directory: app
         run: |
           npm i --no-save --prefix /tmp/pw playwright@1.63.0
           /tmp/pw/node_modules/.bin/playwright install --with-deps chromium
