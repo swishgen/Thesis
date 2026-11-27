@@ -63,7 +63,7 @@ if (!process.env.DEPLOY_ALLOW_DIRTY) {
 // can't be reached from here, say so and go on: the build is checked below.
 const commit = execFileSync("git", ["rev-parse", "HEAD"], { cwd: root, encoding: "utf8" }).trim();
 if (!process.env.DEPLOY_SKIP_CI) {
-  const runs = await fetch(`https://api.github.com/repos/linoxbt/Thesis/actions/workflows/qie.yml/runs?head_sha=${commit}&per_page=20`, {
+  const runs = await fetch(`https://api.github.com/repos/swishgen/Thesis/actions/workflows/qie.yml/runs?head_sha=${commit}&per_page=20`, {
     headers: { accept: "application/vnd.github+json" },
     signal: AbortSignal.timeout(15_000),
   })

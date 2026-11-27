@@ -12,7 +12,7 @@ export const metadata: Metadata = {
 };
 
 const CONTRACT = `${EXPLORER}/address/${CALLS_ADDRESS}#code`;
-const REPO = "https://github.com/linoxbt/Thesis";
+const REPO = "https://github.com/swishgen/Thesis";
 
 const TOC: [string, string][] = [
   ["overview", "Overview"],
